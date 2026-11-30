@@ -8,7 +8,7 @@
 | Плагин | Для чего | Что добавляет |
 |---|---|---|
 | [`growth`](plugins/growth/README.ru.md) | исследовать рынок и вести маркетинг | навык `growth`: исследование конкурентов и рынка по открытым данным шаг за шагом, Telegram и Центральная Азия в первую очередь; инструменты в клоне: посты, карусели, сторис, рилсы со звуком, контент-план, UTM-ссылки, отчёт за неделю |
-| [`design`](plugins/design/README.ru.md) | проектирование и проверка интерфейсов | навыки `ui-rules` (53 проверяемых правила UI/UX по WCAG 2.2, NN/g, Baymard, Apple HIG, Material 3 и другим) и `ui-create` (замысел, визуальная система, варианты, доводка, слепая рубрика); агенты `design-reviewer`, `designer`, `design-judge` |
+| [`design`](plugins/design/README.ru.md) | правила UX для интерфейсов | навык `ux-rules`: 30 правил по принципам Laws of UX и критерии WCAG 2.2, которые можно проверить на экране |
 | [`review`](plugins/review/README.ru.md) | правки, которые можно сливать, не веря автору на слово | агент `code-reviewer`: критерии приёмки → `файл:строка` и тесты, права, изоляция клиентов, деньги, миграции, секреты; запускает линтер, типы и тесты |
 
 English: [README.md](README.md).
@@ -32,14 +32,14 @@ English: [README.md](README.md).
 | Плагин | Как вызвать |
 |---|---|
 | `growth` | `/growth:growth`, или Claude подключает навык сам, когда вы просите исследование |
-| `design` | агенты `design-reviewer`, `designer`, `design-judge`; навыки `/design:ui-rules`, `/design:ui-create` |
+| `design` | навык `/design:ux-rules` |
 | `review` | `@agent-review:code-reviewer` |
 
 Попробовать локальную копию: `claude plugin marketplace add /путь/к/fntasy-studio` и установка как выше.
 
-## design переписывается
+## design 0.9.0
 
-Всё из `design` 0.3.0 удалено: навык `design-review`, команда `audit`, агент `design-reviewer`, хук-шлагбаум ревью, скрипты измерений и чек-листы. Новый плагин пишется по новым материалам; сейчас в нём навыки `ui-rules` и `ui-create` и агенты `design-reviewer`, `designer` и `design-judge` (0.8.0).
+Теперь `design` — это один навык `ux-rules`: 30 правил по Laws of UX и критерии WCAG 2.2. Навыки `ui-rules`, `ui-create`, `design-profile` и агенты версий 0.4.0–0.8.0 удалены (см. `plugins/design/README.ru.md`).
 
 ## Что изменилось в design 0.3.0
 
@@ -63,7 +63,7 @@ English: [README.md](README.md).
 ```
 .claude-plugin/marketplace.json   каталог: три плагина, у каждого свой source
 plugins/growth/    навык growth, tools/, profiles/example, examples/, docs/, scripts/, package.json
-plugins/design/    навыки ui-rules, ui-create; агенты design-reviewer, designer, design-judge
+plugins/design/    навык ux-rules
 plugins/review/    агент code-reviewer; references/review-guide.md
 docs/tasks/        файлы заданий этого репозитория
 ```

@@ -5,9 +5,9 @@ independent Claude Code plugins, each in its own folder:
 
 - `plugins/growth/` — plugin `growth`: the growth research skill (`skills/growth/`) and content production
   tools (`tools/`), with `profiles/example/`, `examples/`, `docs/`, `scripts/` and `package.json`;
-- `plugins/design/` — plugin `design`: skills `ui-rules` (53 rules in 12 groups) `ui-create` (how to design) and `design-profile` (writes the project profile),
-  agents `design-reviewer`, `designer`, `design-judge` (ui-rules: WCAG 2.2 above all sources; own wording only, sources named without links, never copy
-  or translate source text — several sources restrict reuse, see `skills/ui-rules/sources.md`);
+- `plugins/design/` — plugin `design`: skill `ux-rules` — 30 rules on the principles of Laws of UX and the WCAG 2.2
+  criteria (WCAG above the laws; own wording only, sources named without links, never copy or translate source text —
+  Laws of UX is CC BY-NC-ND, see `skills/ux-rules/references/sources.md`); the owner may add rules in `references/added.md`;
 - `plugins/review/` — plugin `review`: agent `code-reviewer` and `references/review-guide.md`.
 
 Every push is a publication. Licence: Apache-2.0 (`LICENSE`, `NOTICE`).
