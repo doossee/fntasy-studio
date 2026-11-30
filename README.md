@@ -8,7 +8,7 @@ no code.
 | Plugin | For | Adds |
 |---|---|---|
 | [`growth`](plugins/growth/README.md) | research a market and run marketing | skill `growth`: step-by-step research of competitors and markets from open data, Telegram and Central Asia first; content tools in a clone: posts, carousels, stories, reels with sound, content plan, UTM links, weekly report |
-| [`design`](plugins/design/README.md) | design and review of interfaces | skills `ui-rules` (53 checkable UI/UX rules on WCAG 2.2, NN/g, Baymard, Apple HIG, Material 3 and others) and `ui-create` (intent, visual system, variants, craft pass, blind rubric); agents `design-reviewer`, `designer`, `design-judge` |
+| [`design`](plugins/design/README.md) | UX rules for interfaces | skill `ux-rules`: 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against |
 | [`review`](plugins/review/README.md) | changes that can be merged without trusting the author's word | agent `code-reviewer`: acceptance criteria to `file:line` and tests, access, tenant isolation, money, migrations, secrets; runs lint, types and tests |
 
 Русская версия: [README.ru.md](README.ru.md).
@@ -32,14 +32,14 @@ Install any of them. From a shell:
 | Plugin | Called as |
 |---|---|
 | `growth` | `/growth:growth`, or Claude loads the skill when you ask for research |
-| `design` | agents `design-reviewer`, `designer`, `design-judge`; skills `/design:ui-rules`, `/design:ui-create` |
+| `design` | skill `/design:ux-rules` |
 | `review` | `@agent-review:code-reviewer` |
 
 To try a local checkout: `claude plugin marketplace add /path/to/fntasy-studio`, then install as above.
 
-## design is being rewritten
+## design 0.9.0
 
-Everything of `design` 0.3.0 was removed: skill `design-review`, command `audit`, agent `design-reviewer`, the review gate hook, the measurement scripts and checklists. The new plugin is written from new materials; it now has skills `ui-rules` and `ui-create` and agents `design-reviewer`, `designer` and `design-judge` (0.8.0).
+`design` is now one skill, `ux-rules`: the 30 rules on Laws of UX and the WCAG 2.2 criteria. The skills `ui-rules`, `ui-create`, `design-profile` and the agents of 0.4.0–0.8.0 were removed (see `plugins/design/README.md`).
 
 ## What changed in design 0.3.0
 
@@ -63,7 +63,7 @@ Everything of `design` 0.3.0 was removed: skill `design-review`, command `audit`
 ```
 .claude-plugin/marketplace.json   the catalog: three plugins, each with its own source
 plugins/growth/    skill growth, tools/, profiles/example, examples/, docs/, scripts/, package.json
-plugins/design/    skills ui-rules, ui-create; agents design-reviewer, designer, design-judge
+plugins/design/    skill ux-rules
 plugins/review/    agent code-reviewer; references/review-guide.md
 docs/tasks/        task files of this repository
 ```
