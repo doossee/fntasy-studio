@@ -38,7 +38,7 @@ Laws of UX (Jon Yablonski) — principles applied in our own words, no text copi
 ## What changed
 
 **0.9.1**
-- The skill description now says to load the rules before designing, building, restyling or reviewing any interface, and names the kinds of screens. In a check on four design tasks (three runs each), the old description loaded the skill in 2 of 12 runs, the new one in 12 of 12; neither loaded it for four unrelated tasks (code, SQL, text, git). In blind judging, screens made with the skill loaded scored higher than those made without it.
+- The skill description now says to load the rules before designing, building, restyling or reviewing any interface, and names the kinds of screens. In a check on four design tasks (three runs each), the old description loaded the skill in 2 of 12 runs, the new one in 12 of 12; neither loaded it for four unrelated tasks (code, SQL, text, git). Screens made with the skill loaded had far fewer automatic accessibility errors (axe-core: 2.3 on average over 7 screens, against 15.4 over 8 screens made without the plugin). A blind judge scored them higher on average (7.6 against 6.8 out of 10), but not on every task: the skill does not catch visual bugs, so look at the result.
 
 **0.9.0**
 - The plugin was cut back to one skill, `ux-rules`: the 30 rules on Laws of UX (the former `ux-laws`) and the WCAG 2.2 criteria. Removed: skills `ui-rules`, `ui-create`, `design-profile`, agents `design-reviewer`, `designer`, `design-judge`, and the evaluation sets. A blind comparison showed the designer did not make better-looking screens than the same model without the plugin, at five to seven times the cost.
