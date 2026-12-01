@@ -37,6 +37,10 @@ English: [README.md](README.md).
 
 Попробовать локальную копию: `claude plugin marketplace add /путь/к/fntasy-studio` и установка как выше.
 
+## design 0.9.1
+
+Описание `ux-rules` теперь требует навык до того, как интерфейс проектируют, верстают или проверяют: он загрузился в 12 из 12 запусков дизайна вместо 2 из 12.
+
 ## design 0.9.0
 
 Теперь `design` — это один навык `ux-rules`: 30 правил по Laws of UX и критерии WCAG 2.2. Навыки `ui-rules`, `ui-create`, `design-profile` и агенты версий 0.4.0–0.8.0 удалены (см. `plugins/design/README.ru.md`).

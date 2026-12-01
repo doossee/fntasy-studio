@@ -1,6 +1,6 @@
 ---
 name: ux-rules
-description: "UX rules for designing and reviewing interface screens and flows: 30 rules built on the principles collected on Laws of UX (perception and grouping, attention and memory, action and decision, expectations) and the WCAG 2.2 success criteria a screen can be checked against (levels A and AA). Each rule says what to check and how. Use when designing, building or reviewing a screen or a flow, when someone asks why a screen is hard to use or whether it is accessible, or names a UX law or a WCAG criterion."
+description: "UX and accessibility rules to load before you design, build, restyle or review any user interface: a screen, page, form, checkout, settings page, dashboard, list with filters or a multi-step flow, in HTML, CSS, React or any other UI code. 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria (levels A and AA), each with how to check it. Also use when someone asks why a screen is hard to use or whether it is accessible, or names a UX law or a WCAG criterion."
 ---
 # ux-rules
 

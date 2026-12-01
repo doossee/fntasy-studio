@@ -37,6 +37,10 @@ Install any of them. From a shell:
 
 To try a local checkout: `claude plugin marketplace add /path/to/fntasy-studio`, then install as above.
 
+## design 0.9.1
+
+The `ux-rules` description now asks for the skill before any interface is designed, built or reviewed: it loaded in 12 of 12 design runs instead of 2 of 12.
+
 ## design 0.9.0
 
 `design` is now one skill, `ux-rules`: the 30 rules on Laws of UX and the WCAG 2.2 criteria. The skills `ui-rules`, `ui-create`, `design-profile` and the agents of 0.4.0–0.8.0 were removed (see `plugins/design/README.md`).
