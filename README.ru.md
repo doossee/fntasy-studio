@@ -8,7 +8,7 @@
 | Плагин | Для чего | Что добавляет |
 |---|---|---|
 | [`growth`](plugins/growth/README.ru.md) | исследовать рынок и вести маркетинг | навык `growth`: исследование конкурентов и рынка по открытым данным шаг за шагом, Telegram и Центральная Азия в первую очередь; инструменты в клоне: посты, карусели, сторис, рилсы со звуком, контент-план, UTM-ссылки, отчёт за неделю |
-| [`design`](plugins/design/README.ru.md) | правила UX для интерфейсов | навык `ux-rules`: 30 правил по принципам Laws of UX и критерии WCAG 2.2, которые можно проверить на экране |
+| [`design`](plugins/design/README.ru.md) | правила UI и UX для интерфейсов | навык `practical-ui`: 102 правила о том, как экран выглядит и читается, пересказанные своими словами по книге Practical UI; навык `ux-rules`: 30 правил по принципам Laws of UX и критерии WCAG 2.2, которые можно проверить на экране |
 | [`review`](plugins/review/README.ru.md) | правки, которые можно сливать, не веря автору на слово | агент `code-reviewer`: критерии приёмки → `файл:строка` и тесты, права, изоляция клиентов, деньги, миграции, секреты; запускает линтер, типы и тесты |
 
 English: [README.md](README.md).
@@ -32,10 +32,14 @@ English: [README.md](README.md).
 | Плагин | Как вызвать |
 |---|---|
 | `growth` | `/growth:growth`, или Claude подключает навык сам, когда вы просите исследование |
-| `design` | навык `/design:ux-rules` |
+| `design` | навыки `/design:practical-ui` и `/design:ux-rules` |
 | `review` | `@agent-review:code-reviewer` |
 
 Попробовать локальную копию: `claude plugin marketplace add /путь/к/fntasy-studio` и установка как выше.
+
+## design 0.10.0
+
+Теперь в `design` два навыка: новый `practical-ui` (102 правила о том, как экран выглядит и читается, по книге Practical UI своими словами) — чтобы сделать экран, и `ux-rules` — чтобы его проверить (см. `plugins/design/README.ru.md`).
 
 ## design 0.9.0
 
@@ -63,7 +67,7 @@ English: [README.md](README.md).
 ```
 .claude-plugin/marketplace.json   каталог: три плагина, у каждого свой source
 plugins/growth/    навык growth, tools/, profiles/example, examples/, docs/, scripts/, package.json
-plugins/design/    навык ux-rules
+plugins/design/    навыки practical-ui, ux-rules
 plugins/review/    агент code-reviewer; references/review-guide.md
 docs/tasks/        файлы заданий этого репозитория
 ```
