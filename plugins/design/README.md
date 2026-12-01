@@ -1,9 +1,10 @@
 # design — a plugin of the fntasy studio catalog
 
-UI and UX rules for designing and reviewing interface screens and flows: two skills, `practical-ui` for making a screen and `ux-rules` for checking it.
+A design system, UI rules and UX rules for interface screens and flows: three skills, `design-system` for the values, `practical-ui` for making a screen and `ux-rules` for checking it.
 
 | Adds | Called as |
 |---|---|
+| skill `design-system` | `/design:design-system`, or loads by itself when a project needs a UI library, a palette, a theme or tokens |
 | skill `practical-ui` | `/design:practical-ui`, or loads by itself when you design or build a screen |
 | skill `ux-rules` | `/design:ux-rules`, or loads by itself when you design or review a screen |
 
@@ -18,7 +19,23 @@ UI and UX rules for designing and reviewing interface screens and flows: two ski
 
 Update: `claude plugin marketplace update fntasy-studio`, then `claude plugin update design@fntasy-studio`.
 
-Without the plugin system: copy `plugins/design/skills/practical-ui` and `plugins/design/skills/ux-rules` into `.claude/skills/` of a project or `~/.claude/skills/`. Each skill works alone.
+Without the plugin system: copy `plugins/design/skills/design-system`, `plugins/design/skills/practical-ui` and `plugins/design/skills/ux-rules` into `.claude/skills/` of a project or `~/.claude/skills/`. Each skill works alone.
+
+## design-system
+
+- **Offers a base library** for a React web product: shadcn/ui, MUI, Mantine or Ant Design, each with what it gives and what it costs (`references/libraries.md`, facts read in each library's documentation on 1 December 2026).
+- **Asks up to five questions:** brand colour, themes, density, corners, typeface. Each has a default.
+- **Generates tokens** with `tools/tokens.mjs` (Node 18 or later, no dependencies): colour roles for light and dark from one brand colour, spacing, type scale, radius, border widths, shadows, sizes. The numbers follow `practical-ui`.
+- **Checks them:** contrast of every text, action, border and state colour on every background, and the scales. A failed check stops the run.
+- **Writes** `tokens.json`, `tokens.css`, the theme file in the chosen library's format, and `DESIGN-SYSTEM.md` with the roles.
+
+Example:
+
+```
+/design:design-system set up a design system for this app: the brand colour is #14b8a6, light and dark themes
+```
+
+Checked on one made-up screen, a booking form, built twice with `practical-ui` alone and twice with generated tokens. The builds were equal on what can be measured in one screen (no failed text contrast pair in any of the four, the same spacing scale) and cost the same. What changed is agreement between two independent builds: shared colours went from 1 of 24 to 12 of 13, shared font sizes from 0 of 8 to 5 of 5. The skill keeps screens made at different times looking like one product; it does not make a single screen better.
 
 ## practical-ui
 
@@ -46,11 +63,16 @@ Example:
 
 ## Sources
 
+The documentation of shadcn/ui, Tailwind CSS, MUI, Mantine and Ant Design, for the names and structure of their theme files (`skills/design-system/references/libraries.md`); the names are facts, the wording is ours.
+
 Practical UI (Adham Dannaway) — the book's guidelines restated in our own words, one rule each; no sentence, illustration or example is copied or translated; the book is paid, and every rule names its page (`skills/practical-ui/references/sources.md`). The skill does not replace the book and is not affiliated with its author.
 
 Laws of UX (Jon Yablonski) — principles applied in our own words, no text copied or translated (CC BY-NC-ND 4.0); the research each law rests on, named in `references/sources.md`; WCAG 2.2 (W3C Recommendation). Sources are named, not linked: an agent does not follow links, and everything a rule needs is in the skill.
 
 ## What changed
+
+**0.11.0**
+- New skill `design-system`: offers a base React UI library, generates design tokens from one brand colour, checks their contrast and scales, and writes the theme file for shadcn/ui, MUI, Mantine or Ant Design. Checked on one made-up screen, a booking form, built twice with `practical-ui` alone and twice with generated tokens. The builds were equal on what can be measured in one screen (no failed text contrast pair in any of the four, the same spacing scale) and cost the same. What changed is agreement between two independent builds: shared colours went from 1 of 24 to 12 of 13, shared font sizes from 0 of 8 to 5 of 5. The skill keeps screens made at different times looking like one product; it does not make a single screen better.
 
 **0.10.0**
 - New skill `practical-ui`: 102 rules for how a screen looks and reads, restated in our own words from the book Practical UI, with a 36-question self-check. The plugin is now two skills: `practical-ui` for making a screen, `ux-rules` for checking it.

@@ -8,7 +8,7 @@
 | Плагин | Для чего | Что добавляет |
 |---|---|---|
 | [`growth`](plugins/growth/README.ru.md) | исследовать рынок и вести маркетинг | навык `growth`: исследование конкурентов и рынка по открытым данным шаг за шагом, Telegram и Центральная Азия в первую очередь; инструменты в клоне: посты, карусели, сторис, рилсы со звуком, контент-план, UTM-ссылки, отчёт за неделю |
-| [`design`](plugins/design/README.ru.md) | правила UI и UX для интерфейсов | навык `practical-ui`: 102 правила о том, как экран выглядит и читается, пересказанные своими словами по книге Practical UI; навык `ux-rules`: 30 правил по принципам Laws of UX и критерии WCAG 2.2, которые можно проверить на экране |
+| [`design`](plugins/design/README.ru.md) | дизайн-система, правила UI и правила UX для интерфейсов | навык `design-system`: предлагает базовую библиотеку для React, генерирует и проверяет токены из одного цвета бренда, записывает файл темы библиотеки; навык `practical-ui`: 102 правила о том, как экран выглядит и читается, пересказанные своими словами по книге Practical UI; навык `ux-rules`: 30 правил по принципам Laws of UX и критерии WCAG 2.2, которые можно проверить на экране |
 | [`review`](plugins/review/README.ru.md) | правки, которые можно сливать, не веря автору на слово | агент `code-reviewer`: критерии приёмки → `файл:строка` и тесты, права, изоляция клиентов, деньги, миграции, секреты; запускает линтер, типы и тесты |
 
 English: [README.md](README.md).
@@ -32,10 +32,14 @@ English: [README.md](README.md).
 | Плагин | Как вызвать |
 |---|---|
 | `growth` | `/growth:growth`, или Claude подключает навык сам, когда вы просите исследование |
-| `design` | навыки `/design:practical-ui` и `/design:ux-rules` |
+| `design` | навыки `/design:design-system`, `/design:practical-ui` и `/design:ux-rules` |
 | `review` | `@agent-review:code-reviewer` |
 
 Попробовать локальную копию: `claude plugin marketplace add /путь/к/fntasy-studio` и установка как выше.
+
+## design 0.11.0
+
+Новый навык `design-system`: предлагает базовую библиотеку для React (shadcn/ui, MUI, Mantine, Ant Design), генерирует токены из одного цвета бренда, проверяет их контраст и шкалы и записывает файл темы. Теперь в `design` три навыка: значения, сборка экрана, проверка (см. `plugins/design/README.ru.md`).
 
 ## design 0.10.0
 
@@ -67,7 +71,7 @@ English: [README.md](README.md).
 ```
 .claude-plugin/marketplace.json   каталог: три плагина, у каждого свой source
 plugins/growth/    навык growth, tools/, profiles/example, examples/, docs/, scripts/, package.json
-plugins/design/    навыки practical-ui, ux-rules
+plugins/design/    навыки design-system (с tools/tokens.mjs), practical-ui, ux-rules
 plugins/review/    агент code-reviewer; references/review-guide.md
 docs/tasks/        файлы заданий этого репозитория
 ```
