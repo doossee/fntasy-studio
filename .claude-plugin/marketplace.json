@@ -32,7 +32,7 @@
       "name": "design",
       "source": "./plugins/design",
       "description": "UX rules for interfaces: skill ux-rules, 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against, each with how to check it",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "author": {
         "name": "doossee",
         "url": "https://github.com/doossee"
