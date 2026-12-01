@@ -8,7 +8,7 @@ no code.
 | Plugin | For | Adds |
 |---|---|---|
 | [`growth`](plugins/growth/README.md) | research a market and run marketing | skill `growth`: step-by-step research of competitors and markets from open data, Telegram and Central Asia first; content tools in a clone: posts, carousels, stories, reels with sound, content plan, UTM links, weekly report |
-| [`design`](plugins/design/README.md) | UX rules for interfaces | skill `ux-rules`: 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against |
+| [`design`](plugins/design/README.md) | UI and UX rules for interfaces | skill `practical-ui`: 102 rules for how a screen looks and reads, restated in our own words from the book Practical UI; skill `ux-rules`: 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against |
 | [`review`](plugins/review/README.md) | changes that can be merged without trusting the author's word | agent `code-reviewer`: acceptance criteria to `file:line` and tests, access, tenant isolation, money, migrations, secrets; runs lint, types and tests |
 
 Русская версия: [README.ru.md](README.ru.md).
@@ -32,10 +32,14 @@ Install any of them. From a shell:
 | Plugin | Called as |
 |---|---|
 | `growth` | `/growth:growth`, or Claude loads the skill when you ask for research |
-| `design` | skill `/design:ux-rules` |
+| `design` | skills `/design:practical-ui` and `/design:ux-rules` |
 | `review` | `@agent-review:code-reviewer` |
 
 To try a local checkout: `claude plugin marketplace add /path/to/fntasy-studio`, then install as above.
+
+## design 0.10.0
+
+`design` is two skills: the new `practical-ui` (102 rules for how a screen looks and reads, from the book Practical UI in our own words) for making a screen, and `ux-rules` for checking it (see `plugins/design/README.md`).
 
 ## design 0.9.0
 
@@ -63,7 +67,7 @@ To try a local checkout: `claude plugin marketplace add /path/to/fntasy-studio`,
 ```
 .claude-plugin/marketplace.json   the catalog: three plugins, each with its own source
 plugins/growth/    skill growth, tools/, profiles/example, examples/, docs/, scripts/, package.json
-plugins/design/    skill ux-rules
+plugins/design/    skills practical-ui, ux-rules
 plugins/review/    agent code-reviewer; references/review-guide.md
 docs/tasks/        task files of this repository
 ```
