@@ -5,7 +5,10 @@ independent Claude Code plugins, each in its own folder:
 
 - `plugins/growth/` — plugin `growth`: the growth research skill (`skills/growth/`) and content production
   tools (`tools/`), with `profiles/example/`, `examples/`, `docs/`, `scripts/` and `package.json`;
-- `plugins/design/` — plugin `design`: skill `practical-ui` — 102 rules for how a screen looks and reads, restated in our
+- `plugins/design/` — plugin `design`: skill `design-system` — offers a base React UI library, generates and checks design
+  tokens with `tools/tokens.mjs` (no dependencies; `node tools/tokens.mjs selftest` before committing a change to it) and
+  writes the library's theme file; library facts in `references/libraries.md` carry the date they were checked;
+  skill `practical-ui` — 102 rules for how a screen looks and reads, restated in our
   own words from the book Practical UI (a paid book: no sentence, illustration or example of it is copied or translated;
   each rule names its page, see `skills/practical-ui/references/sources.md`); skill `ux-rules` — 30 rules on the principles
   of Laws of UX and the WCAG 2.2 criteria (WCAG above the laws; own wording only, sources named without links, never copy or translate source text —
