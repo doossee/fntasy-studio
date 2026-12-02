@@ -1,0 +1,100 @@
+{
+  "context": {
+    "product": "new",
+    "users": "Readers of a fictional town library, many over 60",
+    "devices": [
+      "phone",
+      "desktop"
+    ],
+    "likes": [],
+    "mood": {
+      "tone": "calm",
+      "manner": "friendly",
+      "density": "spacious"
+    }
+  },
+  "colour": {
+    "primary": "#2f6f4e",
+    "secondary": "#c9a227",
+    "secondaryUse": [
+      "decoration",
+      "badges"
+    ],
+    "neutral": "warm",
+    "states": "standard",
+    "primaryOn": {
+      "fill": true,
+      "links": true,
+      "selected": true
+    },
+    "dark": "dim"
+  },
+  "type": {
+    "text": "Georgia, serif",
+    "heading": "same",
+    "mono": null,
+    "scripts": [
+      "latin"
+    ],
+    "base": 18,
+    "ratio": 1.25,
+    "weights": [
+      400,
+      700
+    ],
+    "tabular": false
+  },
+  "shape": {
+    "control": 12,
+    "card": 16,
+    "dialog": 20,
+    "badge": "pill",
+    "border": 1,
+    "depth": "borders",
+    "shadowLevels": 0
+  },
+  "space": {
+    "step": 8,
+    "control": 56,
+    "row": 56,
+    "contentMax": 720
+  },
+  "components": {
+    "button": {
+      "secondary": "outline",
+      "tertiary": "text"
+    },
+    "field": "outlined",
+    "table": "lines",
+    "tabs": "underline",
+    "badge": "soft",
+    "focus": {
+      "colour": "primary",
+      "width": 3,
+      "offset": 2
+    },
+    "selected": "border"
+  },
+  "icons": {
+    "set": "Phosphor",
+    "stroke": 1.5,
+    "size": 24
+  },
+  "motion": {
+    "fast": 150,
+    "medium": 250,
+    "slow": 350,
+    "easing": "ease-out",
+    "reduced": "remove"
+  },
+  "text": {
+    "headingCase": "sentence",
+    "buttonCase": "sentence",
+    "locale": "en-GB",
+    "currency": "GBP",
+    "dateStyle": "long",
+    "hour12": false,
+    "voice": "warm, plain, no jargon"
+  },
+  "library": "mui"
+}

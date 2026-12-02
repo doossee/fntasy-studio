@@ -1,6 +1,6 @@
 ---
 name: practical-ui
-description: "UI rules for designing and building interface screens: 102 rules in eight groups (fundamentals, less is more, colour, layout and spacing, typography, copywriting, forms, buttons), restated in our own words from the book Practical UI by Adham Dannaway, each with why and how to check it. Use when designing, building or changing a screen, a form, buttons, a palette, spacing, type or interface text, when a design choice is argued by taste, or when someone asks why a screen looks the way it does."
+description: "Designs interface screens from the project's design system (DESIGN-SYSTEM.md, tokens and kit made by the design-system skill) and the UI rules: 102 rules in eight groups (fundamentals, less is more, colour, layout and spacing, typography, copywriting, forms, buttons), restated in our own words from the book Practical UI by Adham Dannaway, each with why and how to check it. Use when designing, building or changing a screen from a design system, a form, buttons, a palette, spacing, type or interface text, when a design choice is argued by taste, or when someone asks why a screen looks the way it does."
 ---
 # practical-ui
 
@@ -19,8 +19,20 @@ The rules rest on one idea: every detail of an interface has a reason that can b
 
 ## How to use
 
+### Making a screen
+
+1. **Read the system.** Open the project's `DESIGN-SYSTEM.md`, `tokens.json` or `tokens.css`, and `kit.html`. If there is none, stop and run the `design-system` skill first: a screen is not drawn before the system is accepted.
+2. **Write the screen's question and what leads.** One sentence on what the person comes to this screen to do, and which element leads: the one primary action or the one fact they look for (PU-BASE-2, PU-LAY-4, PU-BTN-3).
+3. **Lay it out** with the layout and spacing rules: groups by spacing first, containers only where spacing is not enough, gaps that grow outwards, one left edge, the narrowest screen first (PU-LAY-1, 2, 7, 8, 11, PU-LESS-7).
+4. **Build only from the system.** Use the system's components in the styles and states its kit shows, and only its colours, sizes, gaps, radii, shadows, durations and formats. A value that is missing is a question to the system — change its answers and generate again — never an inline value (PU-BASE-5, PU-BASE-9).
+5. **Apply the rules** below for what the screen holds: text, forms, buttons, colour.
+6. **Answer `checklist.md`** with yes or no and one ground for each answer.
+7. **Check with `ux-rules`**: the task walked through, and the WCAG criteria.
+
+### Other uses
+
 - **Designing or building:** open the file for what you are making (the tables below). You do not need the whole set.
-- **Values come from sets.** Take colours, sizes, gaps, radii and shadows from the product's design system, not by eye (PU-BASE-5). If the product has none, start with the numbers in "The book's numbers" below.
+- **Values come from sets.** Take colours, sizes, gaps, radii and shadows from the product's design system, not by eye (PU-BASE-5). If the product has none, make one with the `design-system` skill; the numbers in "The book's numbers" below are what it starts from.
 - **The product's own decisions come first.** Where the product has already decided otherwise (button side, spacing scale, target size), follow the product and write the difference in one line ("PU-BTN-7: buttons on the left; this product puts them on the right"). Changing such a decision is the owner's call.
 - **A rule is a tool, not a law.** The question is whether the screen got better for a person doing their task. When following a rule would hurt the task, say so and do not follow it.
 - **Before handing the screen over:** answer `checklist.md` with yes or no and one ground for each answer.

@@ -1,0 +1,93 @@
+{
+  "context": {
+    "product": "new",
+    "users": "Members of a fictional climbing gym, on their phones between routes",
+    "devices": [
+      "phone"
+    ],
+    "mood": {
+      "tone": "expressive",
+      "manner": "friendly",
+      "density": "balanced"
+    }
+  },
+  "colour": {
+    "primary": "#ff5a36",
+    "secondary": "#6c3ce0",
+    "secondaryUse": [
+      "text",
+      "action"
+    ],
+    "neutral": "tinted",
+    "states": "standard",
+    "primaryOn": {
+      "fill": "auto",
+      "links": "auto",
+      "selected": true
+    },
+    "dark": "dim"
+  },
+  "type": {
+    "text": "system-ui, sans-serif",
+    "heading": "\"Archivo\", system-ui, sans-serif",
+    "scripts": [
+      "latin",
+      "cyrillic"
+    ],
+    "specialLetters": "ʻ ʼ Oʻ Gʻ",
+    "base": 16,
+    "ratio": 1.25
+  },
+  "shape": {
+    "control": "pill",
+    "card": 20,
+    "dialog": 28,
+    "badge": "pill",
+    "border": 2,
+    "depth": "shadows",
+    "shadowLevels": 3
+  },
+  "space": {
+    "step": 8,
+    "control": 48,
+    "row": 48,
+    "contentMax": 640
+  },
+  "components": {
+    "button": {
+      "secondary": "tinted",
+      "tertiary": "text"
+    },
+    "field": "outlined",
+    "table": "none",
+    "tabs": "pills",
+    "badge": "solid",
+    "focus": {
+      "width": 2,
+      "offset": 3,
+      "colour": "primary"
+    },
+    "selected": "mark"
+  },
+  "icons": {
+    "set": "Lucide",
+    "stroke": 2,
+    "size": 24
+  },
+  "motion": {
+    "fast": 120,
+    "medium": 220,
+    "slow": 320,
+    "easing": "cubic-bezier(0.3, 0, 0, 1)",
+    "reduced": "fade"
+  },
+  "text": {
+    "headingCase": "sentence",
+    "buttonCase": "sentence",
+    "locale": "uz-Latn-UZ",
+    "currency": "UZS",
+    "dateStyle": "medium",
+    "hour12": false
+  },
+  "library": "shadcn"
+}

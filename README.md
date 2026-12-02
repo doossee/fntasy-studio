@@ -8,7 +8,7 @@ no code.
 | Plugin | For | Adds |
 |---|---|---|
 | [`growth`](plugins/growth/README.md) | research a market and run marketing | skill `growth`: step-by-step research of competitors and markets from open data, Telegram and Central Asia first; content tools in a clone: posts, carousels, stories, reels with sound, content plan, UTM links, weekly report |
-| [`design`](plugins/design/README.md) | a design system, UI rules and UX rules for interfaces | skill `design-system`: offers a base React UI library, generates and checks design tokens from one brand colour, writes the library's theme file; skill `practical-ui`: 102 rules for how a screen looks and reads, restated in our own words from the book Practical UI; skill `ux-rules`: 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against |
+| [`design`](plugins/design/README.md) | a design system, UI rules and UX rules for interfaces | skill `design-system`: interviews the person and builds a complete design system (colour, type, shape, density, components, icons, motion, formats, library theme) with a live specimen; skill `practical-ui`: designs screens from that system with 102 rules for how a screen looks and reads, restated in our own words from the book Practical UI; skill `ux-rules`: 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against |
 | [`review`](plugins/review/README.md) | changes that can be merged without trusting the author's word | agent `code-reviewer`: acceptance criteria to `file:line` and tests, access, tenant isolation, money, migrations, secrets; runs lint, types and tests |
 
 Русская версия: [README.ru.md](README.ru.md).
@@ -36,6 +36,10 @@ Install any of them. From a shell:
 | `review` | `@agent-review:code-reviewer` |
 
 To try a local checkout: `claude plugin marketplace add /path/to/fntasy-studio`, then install as above.
+
+## design 0.12.0
+
+`design-system` now interviews the person in nine blocks and builds a complete design system — colour, type, shape, density, components, icons, motion, formats, library theme — showing a live specimen after each block so taste is chosen by looking. `practical-ui` designs screens strictly from that system (see `plugins/design/README.md`).
 
 ## design 0.11.0
 
