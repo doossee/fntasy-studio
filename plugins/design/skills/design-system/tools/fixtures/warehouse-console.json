@@ -1,0 +1,101 @@
+{
+  "context": {
+    "product": "existing",
+    "users": "Staff of a fictional warehouse, all day at a desktop",
+    "devices": [
+      "desktop"
+    ],
+    "mood": {
+      "tone": "calm",
+      "manner": "strict",
+      "density": "dense"
+    }
+  },
+  "colour": {
+    "primary": "#3b5bdb",
+    "secondary": null,
+    "neutral": "cool",
+    "states": {
+      "error": "#e03131",
+      "warning": "#f59f00",
+      "success": "#2f9e44",
+      "info": "#1c7ed6"
+    },
+    "primaryOn": {
+      "fill": true,
+      "links": true,
+      "selected": false
+    },
+    "dark": "black"
+  },
+  "type": {
+    "text": "Inter, system-ui, sans-serif",
+    "heading": "same",
+    "mono": "\"JetBrains Mono\", ui-monospace, monospace",
+    "scripts": [
+      "latin",
+      "cyrillic"
+    ],
+    "base": 14,
+    "ratio": 1.2,
+    "weights": [
+      400,
+      500,
+      600
+    ],
+    "weightsReason": "500 for table headers so they stay quieter than page headings",
+    "tabular": true
+  },
+  "shape": {
+    "control": 4,
+    "card": 6,
+    "dialog": 8,
+    "badge": 2,
+    "border": 1,
+    "depth": "both",
+    "shadowLevels": 2
+  },
+  "space": {
+    "step": 4,
+    "control": 36,
+    "row": 32,
+    "contentMax": 1440
+  },
+  "components": {
+    "button": {
+      "secondary": "tinted",
+      "tertiary": "text"
+    },
+    "field": "filled",
+    "table": "zebra",
+    "tabs": "segmented",
+    "badge": "dot",
+    "focus": {
+      "colour": "#7048e8",
+      "width": 2,
+      "offset": 1
+    },
+    "selected": "fill"
+  },
+  "icons": {
+    "set": "Tabler",
+    "stroke": 2,
+    "size": 16
+  },
+  "motion": {
+    "fast": 100,
+    "medium": 160,
+    "slow": 240,
+    "easing": "cubic-bezier(0.2, 0, 0, 1)",
+    "reduced": "remove"
+  },
+  "text": {
+    "headingCase": "sentence",
+    "buttonCase": "sentence",
+    "locale": "de-DE",
+    "currency": "EUR",
+    "dateStyle": "short",
+    "hour12": false
+  },
+  "library": "antd"
+}

@@ -1,11 +1,11 @@
 # design — a plugin of the fntasy studio catalog
 
-A design system, UI rules and UX rules for interface screens and flows: three skills, `design-system` for the values, `practical-ui` for making a screen and `ux-rules` for checking it.
+A design system, UI rules and UX rules for interface screens and flows: three skills, `design-system` to build the system with the person, `practical-ui` to design screens from it and `ux-rules` to check them.
 
 | Adds | Called as |
 |---|---|
-| skill `design-system` | `/design:design-system`, or loads by itself when a project needs a UI library, a palette, a theme or tokens |
-| skill `practical-ui` | `/design:practical-ui`, or loads by itself when you design or build a screen |
+| skill `design-system` | `/design:design-system`, or loads by itself when a project needs a design system, a palette, a theme, tokens or a UI library |
+| skill `practical-ui` | `/design:practical-ui`, or loads by itself when you design or build a screen from the design system |
 | skill `ux-rules` | `/design:ux-rules`, or loads by itself when you design or review a screen |
 
 Русская версия: [README.ru.md](README.ru.md). Catalog: [fntasy studio](../../README.md).
@@ -23,24 +23,26 @@ Without the plugin system: copy `plugins/design/skills/design-system`, `plugins/
 
 ## design-system
 
-- **Offers a base library** for a React web product: shadcn/ui, MUI, Mantine or Ant Design, each with what it gives and what it costs (`references/libraries.md`, facts read in each library's documentation on 1 December 2026).
-- **Asks up to five questions:** brand colour, themes, density, corners, typeface. Each has a default.
-- **Generates tokens** with `tools/tokens.mjs` (Node 18 or later, no dependencies): colour roles for light and dark from one brand colour, spacing, type scale, radius, border widths, shadows, sizes. The numbers follow `practical-ui`.
-- **Checks them:** contrast of every text, action, border and state colour on every background, and the scales. A failed check stops the run.
-- **Writes** `tokens.json`, `tokens.css`, the theme file in the chosen library's format, and `DESIGN-SYSTEM.md` with the roles.
+Two steps for design work: `design-system` builds the system with the person, `practical-ui` draws screens strictly from it.
+
+- **Interviews the person** in nine blocks (`references/interview.md`): context; colour (primary, secondary and where it may go, the character of the greys, state colours, where the primary goes, dark theme none, dim or black); type (text, heading and mono typefaces, scripts and special letters, base size, scale, weights, tabular figures); shape (radius for controls, cards, dialogs and badges, border width, depth by borders or shadows); density (step 4 or 8, control and row height, content width); components (button, field, table, tabs, badge, focus, selection styles); icons and motion; text formats per locale; the library last. At most 4 questions at a time, each with options, a default and what it changes; "defaults" is a valid answer. Every answer goes to `answers.json`, so a run can resume.
+- **Shows a live specimen after each block.** `specimen.html` (palette with contrast figures, type, buttons, fields, choices, tabs, badges, a table, card, dialog, toast, empty state) and `kit.html` (every component in every state), light and dark, self-contained, built only from the tokens. The person reacts ("darker", "rounder"), the answer changes, the page is drawn again. Taste is chosen by looking, not by numbers.
+- **Generates and checks** with `tools/tokens.mjs make --answers answers.json` (Node 18 or later, no dependencies): contrast of every text, action, link, border, focus, secondary and state colour on every background, the scales, radius order, weights, row height, motion durations, formats. A failed check names the answer to change and the nearest passing value.
+- **Writes** `tokens.json`, `tokens.css`, the theme file for shadcn/ui, MUI, Mantine or Ant Design (per-element radius, secondary colour, mono typeface, control height, focus and motion where the library has a key), and `DESIGN-SYSTEM.md` with every answer and its reason, the roles, the scales and the component rules.
 
 Example:
 
 ```
-/design:design-system set up a design system for this app: the brand colour is #14b8a6, light and dark themes
+/design:design-system build a design system for this app with me
 ```
 
-Checked on one made-up screen, a booking form, built twice with `practical-ui` alone and twice with generated tokens. The builds were equal on what can be measured in one screen (no failed text contrast pair in any of the four, the same spacing scale) and cost the same. What changed is agreement between two independent builds: shared colours went from 1 of 24 to 12 of 13, shared font sizes from 0 of 8 to 5 of 5. The skill keeps screens made at different times looking like one product; it does not make a single screen better.
+Checked in 0.11 on one made-up screen, a booking form, built twice with `practical-ui` alone and twice with generated tokens. The builds were equal on what can be measured in one screen and cost the same. What changed is agreement between two independent builds: shared colours went from 1 of 24 to 12 of 13, shared font sizes from 0 of 8 to 5 of 5. The skill keeps screens made at different times looking like one product; it does not make a single screen better.
 
 ## practical-ui
 
 - **102 PU-* rules** for how a screen looks and reads, in eight groups: fundamentals (10), less is more (8), colour (11), layout and spacing (17), typography (12), copywriting (14), forms (19), buttons (11). Each rule: what to do, why, how to check it, and the page of the book it rests on.
 - **`checklist.md`** — 36 yes/no questions to answer before handing a screen over, each tied to its rules.
+- **Making a screen:** read the project's `DESIGN-SYSTEM.md`, tokens and kit (none: run `design-system` first), write the screen's question and what leads, lay it out, build only from the system's components and values, apply the rules, answer the checklist, check with `ux-rules`.
 - **The product's own decisions come first.** Where a product has decided otherwise (button side, spacing scale, target size), the skill follows the product and records the difference in one line.
 
 Example:
@@ -70,6 +72,14 @@ Practical UI (Adham Dannaway) — the book's guidelines restated in our own word
 Laws of UX (Jon Yablonski) — principles applied in our own words, no text copied or translated (CC BY-NC-ND 4.0); the research each law rests on, named in `references/sources.md`; WCAG 2.2 (W3C Recommendation). Sources are named, not linked: an agent does not follow links, and everything a rule needs is in the skill.
 
 ## What changed
+
+**0.12.0**
+- `design-system` interviews the person in nine blocks and builds a complete system: primary and secondary colour, neutrals, states, where the primary goes, dark theme dim or black; text, heading and mono typefaces, scripts, weights, tabular figures; radius per element, border, depth; density; component styles; icons; motion; text formats. Answers live in `answers.json` (`tokens.mjs make --answers`); the flags of 0.11 still work.
+- New `tools/specimen.mjs`: `specimen.html` and `kit.html`, drawn again after every answer block so the person chooses by looking.
+- The check covers the secondary colour, custom state colours, the focus ring per its chosen colour, radius order, three weights only with a reason, row height, motion durations and formats; a failure names the answer to change and the nearest passing value.
+- Theme files carry the new values where the library has a key (checked on 2 December 2026); the rest is listed in `DESIGN-SYSTEM.md`.
+- The system also covers layout (navigation, side panel, breakpoints, field widths), the parts screens are built from (choice, danger button, date field, counts, notes, timeline, meter, skeleton, table rows), floating layers (`raised`, `scrim`, toast) and font files (`type.files`, written as `@font-face`). Checked controls keep a light action fill inside a 3:1 edge (`checkedBorder`); state colours read on the selected fill. Compact controls for filter bars (`space.controlCompact`), a 24 press area inside rows, container paddings, and the patterns a list page needs: filter bar with chips and a popover, tabs, dialogs, facts list, selection bar, group row, thread, date picker, live data. Found by designers who built four screens three times from a generated system with nothing else to go on.
+- `practical-ui` starts with "Making a screen": read the system first, build only from it.
 
 **0.11.0**
 - New skill `design-system`: offers a base React UI library, generates design tokens from one brand colour, checks their contrast and scales, and writes the theme file for shadcn/ui, MUI, Mantine or Ant Design. Checked on one made-up screen, a booking form, built twice with `practical-ui` alone and twice with generated tokens. The builds were equal on what can be measured in one screen (no failed text contrast pair in any of the four, the same spacing scale) and cost the same. What changed is agreement between two independent builds: shared colours went from 1 of 24 to 12 of 13, shared font sizes from 0 of 8 to 5 of 5. The skill keeps screens made at different times looking like one product; it does not make a single screen better.

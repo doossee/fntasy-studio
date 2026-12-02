@@ -31,8 +31,8 @@
     {
       "name": "design",
       "source": "./plugins/design",
-      "description": "A design system, UI rules and UX rules for interfaces: skill design-system, which offers a base React UI library (shadcn/ui, MUI, Mantine, Ant Design), generates design tokens from one brand colour, checks their contrast and scales, and writes the library's theme file; skill practical-ui, 102 rules for how a screen looks and reads (colour, layout, typography, copywriting, forms, buttons), restated in our own words from the book Practical UI; skill ux-rules, 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against, each with how to check it",
-      "version": "0.11.0",
+      "description": "A design system, UI rules and UX rules for interfaces: skill design-system interviews the person and builds a complete design system (primary and secondary colour, neutrals, states, dark theme, typefaces, radius per element, density, depth, component styles, icons, motion, formats) with a live specimen and component kit after each block, checks it and writes the theme file for shadcn/ui, MUI, Mantine or Ant Design; skill practical-ui designs screens strictly from that system with 102 rules for how a screen looks and reads, restated in our own words from the book Practical UI; skill ux-rules, 30 rules on the principles of Laws of UX and the WCAG 2.2 criteria a screen can be checked against, each with how to check it",
+      "version": "0.12.0",
       "author": {
         "name": "doossee",
         "url": "https://github.com/doossee"
